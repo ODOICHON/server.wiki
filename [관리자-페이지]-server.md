@@ -31,7 +31,6 @@ override fun preHandle(request: HttpServletRequest, response: HttpServletRespons
 ++ 세션 만료시간은 default 값인 30분으로 설정되있습니다.  
 
 ## Part2. 사용자 통계
-> 구현 기능 : 사용자 연령대 그래프, 사용자 가입경로 비율 리스트  
 ### 사용자 연령대 그래프
 20대 미만, 20대, ... , 60대 연령대에 대해서 각각의 사용자 비율을 구합니다.  
 
@@ -55,5 +54,10 @@ override fun preHandle(request: HttpServletRequest, response: HttpServletRespons
         }
 ````  
 위의 코드에서 queryResult는 쿼리 조회 결과입니다. queryResult에서 연령과 비율을 각각 리스트로 분리한 다음, 정렬되어 있는 Age enum class를 기준으로 반복문을 돌면서 정렬을 합니다. 만약, 조회한 리스트에 해당 age가 없다면 비율을 0으로 설정합니다. 존재한다면, rateList 안에 있는 해당 age의 비율을 결과값에 추가합니다.   
-<img width="792" alt="스크린샷 2023-04-27 오전 12 29 54" src="https://user-images.githubusercontent.com/80155336/234625625-2b8fa164-6ea4-4790-80ee-ab8266c772aa.png">
+<img width="792" alt="스크린샷 2023-04-27 오전 12 29 54" src="https://user-images.githubusercontent.com/80155336/234625625-2b8fa164-6ea4-4790-80ee-ab8266c772aa.png">  
+
+## Part3. 게시글 상단 고정 / 게시글 영구삭제  
+### 게시글 상단 고정
+관리자가 복수 선택한 게시글들을 상단 고정시키는 기능을 구현하였습니다. 
+
 
