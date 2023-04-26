@@ -26,8 +26,7 @@ override fun preHandle(request: HttpServletRequest, response: HttpServletRespons
 ### 사용자 연령대 그래프
 20대 미만, 20대, ... , 60대 연령대에 대해서 각각의 사용자 비율을 구합니다.  
 
-👉 연령대 정렬
-20대 미만, 20대 ,... 순으로 정렬해야 했기 때문에, user테이블의 컬럼만으로 정렬할 수 없었습니다. 따라서, 조회결과 리스트를 가공하는 메소드를 작성하였습니다.
+👉 연령대를 20대 미만, 20대 ,... 순으로 정렬해야 했기 때문에, user테이블의 컬럼만으로 정렬할 수 없었습니다. 따라서, 조회결과 리스트를 가공하는 메소드를 작성하였습니다.
 
 ````
         val rateList = queryResult.map { r -> getRate(total, r.count) }
