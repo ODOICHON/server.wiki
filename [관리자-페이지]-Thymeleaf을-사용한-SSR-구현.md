@@ -64,6 +64,8 @@ override fun preHandle(request: HttpServletRequest, response: HttpServletRespons
 게시글 제목, 게시글 내용, 게시글 작성자 중 하나를 선택하여 키워드와 함께 검색하는 기능을 구현하였습니다. 동적 쿼리 작성을 위해서 querydsl을 사용하였습니다.
 
 ### 게시글 목록 페이징 처리
-👉 Thymeleaf  
-
-👉 server
+Thymeleaf에 서 페이지 번호 버튼을 동적으로 생성하였습니다.
+페이지 번호버튼은 5개 단위로 구성되며, 이전 과 다음 버튼이 존재합니다.
+이전 과 다음 버튼은 다음페이지가 존재하거나 이전페이지가 존재하는 경우에만 생성됩니다.
+예시)  
+<img width="851" alt="스크린샷 2023-04-27 오전 12 52 14" src="https://user-images.githubusercontent.com/80155336/234631706-6f201386-6bb8-4bb4-940f-0064a2d2e68d.png">
