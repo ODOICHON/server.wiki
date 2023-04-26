@@ -1,9 +1,55 @@
-대충 초안
-1. 로그인 / 로그아웃 / 인터셉터 리다이렉트 - 세션 방식
-2. chat.js 사용하여 그래프 구현 
-3. 게시글 검색 동적쿼리 - querydsl
-4. 예외처리
-5. 서버와 클라이언트에서의 페이징 처리
+## Pre. 인프라 
+end-point (/admin/**) 를 nginx 포워딩 설정에 추가하였습니다.
 
-이슈 
-1. 엔티티 자체를 th:value 에 넣으면 string으로 변환됨을 발견 -> id 값으로 변경
+## Part1. 로그인
+> 세션 방식 사용 : 오직 관리자만 로그인할 수 있기 때문에 서버의 세션메모리 용량에 크게 신경쓰지 않아도 되고, 구현하기 편리함.  
+> 구현 방식 : jsessionid를 쿠키에 담아서 요청 -> 세션 검증 -> 인가 완료
+### spring interceptor를 활용한 리다이렉트 처리
+관리자가 로그인 없이 로그인이 필요한 페이지로 접속 시, 로그인 화면으로 리다이렉트 시키고, 로그인 성공 후, 기존에 접속하려 했던 페이지로 리다이렉트 시켜줍니다.
+```
+override fun preHandle(request: HttpServletRequest, response: HttpServletResponse, handler: Any): Boolean {
+        val requestURI = request.requestURI
+        val session = request.getSession(false)
+        if (session?.getAttribute(SessionConst.LOGINUSER) == null) {
+            response.sendRedirect("/admin?redirectURI=$requestURI")
+            return false
+        }
+        return true
+}
+```
+1. controller가 호출되기 전에 preHandle 함수에서 세션이 존재하지 않는 경우, **요청 uri**를 쿼리스트링에 담아서 로그인 페이지로 리다이렉트 시킵니다.  
+2. 로그인이 성공하면 세션을 생성하고, **요청 uri** 로 리다이렉트 시킵니다. (PRG패턴)  
+++ 세션 만료시간은 default 값인 30분으로 설정되있습니다.  
+
+## Part2. 사용자 통계
+> 구현 기능 : 사용자 연령대 그래프, 사용자 가입경로 비율 리스트  
+### 사용자 연령대 그래프
+20대 미만, 20대, ... , 60대 연령대에 대해서 각각의 사용자 비율을 구합니다.  
+
+👉 연령대 정렬
+20대 미만, 20대 ,... 순으로 정렬해야 했기 때문에, user테이블의 컬럼만으로 정렬할 수 없었습니다. 따라서, 조회결과 리스트를 가공하는 메소드를 작성하였습니다.
+
+````
+        val rateList = queryResult.map { r -> getRate(total, r.count) }
+        val ageList = queryResult.map { r -> r.age }
+
+        val result = mutableListOf<Double>()
+        for (i in Age.values()){   // 연령대가 정렬되어 있는 enum class
+            if (i in ageList){
+                for (j in queryResult.indices){
+                    if (queryResult[j].age == i){
+                        result.add(rateList[j])
+                    }
+                }
+            } else {
+                result.add(0.00)
+            }
+        }
+````  
+위의 코드에서 queryResult는 쿼리 조회 결과입니다. queryResult에서 연령과 비율을 각각 리스트로 분리한 다음, 정렬되어 있는 Age enum class를 기준으로 반복문을 돌면서 정렬을 합니다. 만약, 조회한 리스트에 해당 age가 없다면 비율을 0으로 설정합니다. 존재한다면, rateList 안에 있는 해당 age의 비율을 결과값에 추가합니다.   
+
+### 사용자 가입경로 비율 리스트
+연령대 분석과 다르게, 비율이 0인 가입경로는 결과값에 포함하지 않아도 되었고 비율이 높은 순으로 결과를 리턴하면 되었기 때문에, 별다른 가공과정 없이 조회하였습니다.  
+
+## Part3. 게시글 고정 / 영구삭제  
+> 구현 기능 : 게시글 고정/고정해제 , 게시글 영구삭제
