@@ -1,5 +1,5 @@
 ## CI
-CI환경 : ubuntu
+CI환경 : ubuntu  
 실행시점 : dev 브랜치로 PR 요청 시  
 
 steps : 
@@ -13,7 +13,7 @@ steps :
 - 테스트 결과 파일 생성
 
 ## CD
-CD환경 : ubuntu
+CD환경 : ubuntu  
 실행시점 : main 브랜치로 merge 시
 
 steps:
