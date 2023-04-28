@@ -42,7 +42,9 @@ github actions 는 actions/cache 를 제공하는데 이를 사용하여 의존�
 ````  
 path : 캐시의 저장과 복원에 사용되는 runner 내 파일 경로   
 key : 캐시를 저장, 복원에 사용되는 키  
-restore-keys : cache-miss 가 발생하였을 때, 사용할 수 있는 후보 키
+restore-keys : cache-miss 가 발생하였을 때, 사용할 수 있는 후보 키  
+
+**결과적으로 약 1분정도의 시간감축이 있었습니다.**
 
  
 
