@@ -3,4 +3,4 @@
 
 ## Service layer를 한정한 이유  
 - 우선, controller는 특별한 로직이 존재하지 않고, 단순히 [서비스계층을 호출하는 역할 + 서비스계층으로부터 전달받은 데이터를 응답해주는 역할] 만 존재하기 때문에 트랜잭션이 작용하는 핵심로직과는 분리할 필요가 있다고 생각하였습니다.   
-- Repository 계층을 포함하게 되면, SpringData
+- Repository 계층을 포함하게 되면, Dirty checking
