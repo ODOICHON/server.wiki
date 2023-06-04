@@ -34,6 +34,7 @@
 
 ## 동적쿼리 사용
 Querydsl을 사용하여 검색조건에 따른 세가지의 쿼리를 하나의 쿼리로 통일하였습니다. 추가적으로 요청에 필요한 쿼리파라미터의 수가 많기 때문에, @ModelAttribute를 사용하여 한번에 묶어서 관리하였습니다.  
+<controller>
 ````
     @GetMapping
     fun getBoardAll(
@@ -42,4 +43,7 @@ Querydsl을 사용하여 검색조건에 따른 세가지의 쿼리를 하나의
     ): ApplicationResponse<Page<BoardResDto>> {
         return ApplicationResponse.ok(boardService.getBoardAll(boardListDto, pageable))
     }
-````
+````  
+
+## 이점
+불필요한 api의 수를 줄일 수 있고, 프론트엔드 입장에서 요청을 보내는 uri가 통일되어 있다보니, 조금 더 개발하기 수월했다고 의견을 주셨습니다!
