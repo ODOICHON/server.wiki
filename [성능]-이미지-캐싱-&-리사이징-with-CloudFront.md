@@ -18,7 +18,8 @@ On-The-Fly 이미지 리사이징은, 클라이언트에서 썸네일을 요청�
 w(width), h(height), f(format) : ex) [CDN doamin]?w=200&f=webp  
 height를 변경할 경우, 원본 이미지의 비율이 달라질 수 있기 때문에 width만을 사용하여 리사이징을 하였습니다.
 
-### 
+### Cloud9 환경에서 Lambda 함수 작성  
+ㅇㄴㅁ
 
 ## 성능
 ### Cache Miss
