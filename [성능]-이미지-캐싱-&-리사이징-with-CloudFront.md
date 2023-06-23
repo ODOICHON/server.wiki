@@ -10,4 +10,12 @@ On-The-Fly 이미지 리사이징은, 클라이언트에서 썸네일을 요청�
 3. 존재하지 않으면, s3 로부터 이미지 조회
 4. Lambda@Edge를 사용하여 실시간으로 이미지 포맷 변경 및 리사이징 작동
 5. CloudFront에 리사이징된 이미지 저장
-6. 사용자 반환
+6. 사용자 반환  
+
+## 성능
+### Cache Miss
+![image](https://github.com/ODOICHON/server/assets/80155336/0286bc5b-37cf-4364-831e-b6f69ebb4652)
+
+### Cache Hit  
+![image](https://github.com/ODOICHON/server/assets/80155336/6d60fb42-966d-4d44-8bb8-1118dc745bb7)
+
