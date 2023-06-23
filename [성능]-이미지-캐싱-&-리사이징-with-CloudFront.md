@@ -6,20 +6,14 @@ On-The-Fly 이미지 리사이징은, 클라이언트에서 썸네일을 요청�
 
 ## 플로우
 1. 사용자가 이미지를 요청
+ ==> w(width), h(height), f(format) : ex) [CDN doamin]?w=200&f=webp 
 2. CloudFront에 요청한 이미지가 있는지 확인 -> 존재 시, 해당 이미지 반환
 3. 존재하지 않으면, s3 로부터 이미지 조회
 4. Lambda@Edge를 사용하여 실시간으로 이미지 포맷 변경 및 리사이징 작동
 5. CloudFront에 리사이징된 이미지 저장
 6. 사용자 반환  
 
-## 구현
 
-### Query파라미터로 실시간 리사이징 구현
-w(width), h(height), f(format) : ex) [CDN doamin]?w=200&f=webp  
-height를 변경할 경우, 원본 이미지의 비율이 달라질 수 있기 때문에 width만을 사용하여 리사이징을 하였습니다.
-
-### Cloud9 환경에서 Lambda 함수 작성  
-ㅇㄴㅁ
 
 ## 성능
 ### Cache Miss
