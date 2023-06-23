@@ -12,6 +12,14 @@ On-The-Fly 이미지 리사이징은, 클라이언트에서 썸네일을 요청�
 5. CloudFront에 리사이징된 이미지 저장
 6. 사용자 반환  
 
+## 구현
+
+### Query파라미터로 실시간 리사이징 구현
+w(width), h(height), f(format) : ex) [CDN doamin]?w=200&f=webp  
+height를 변경할 경우, 원본 이미지의 비율이 달라질 수 있기 때문에 width만을 사용하여 리사이징을 하였습니다.
+
+### 
+
 ## 성능
 ### Cache Miss
 ![image](https://github.com/ODOICHON/server/assets/80155336/0286bc5b-37cf-4364-831e-b6f69ebb4652)
