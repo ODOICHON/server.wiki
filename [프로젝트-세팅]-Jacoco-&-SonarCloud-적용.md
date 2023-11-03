@@ -367,7 +367,6 @@ jobs:
 github-actions에서 수행할 ci 워크플로우를 작성한 파일이다. 기존에 있는 ci와는 독립적으로 수행되는 플로우이다. ( 추후 병렬 실행이 되는지 테스트를 해보고 싶어서 파일을 분리하였다. )
 
 이 코드 역시 sonarcloud에서 기본으로 제공하는 코드에 주말의집 ci 환경에 필요한 작업을 추가 하였다. 
-> 더 자세한 설명을 보고 싶다면, [여기]()를 확인하면 된다.
 
 코드로 작성해야 하는 부분은 여기까지 이다. 
 
@@ -380,3 +379,6 @@ github-actions에서 수행할 ci 워크플로우를 작성한 파일이다. 기
 <img width="1089" alt="image" src="https://user-images.githubusercontent.com/61505572/229306412-27c2ec31-22b3-475f-8a28-ad265ab45748.png">
 
 또한, sonarcloud 에서도 pr이 등록된 모습을 확인할 수 있다.
+
+
+이론적 내용은 [여기](https://tecoble.techcourse.co.kr/post/2020-10-24-code-coverage/)를 참고하여 정리하였습니다.
