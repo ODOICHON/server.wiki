@@ -34,14 +34,12 @@
 </ol>
 <p>모든 조건식의 내부 조건이 true/false를 가지게 되면 충족된다.</p>
 <p>아래 예시 코드를 보자.</p>
-<pre><code class="language-java">void foo(int x, int y) {
-
-	System.out.println(&quot;Start Line&quot; ); // (1)
-	if( x &gt; 0 &amp;&amp; y &lt; 0 ) { // (2)
-		System.out.println(&quot;Middle Line&quot;); // (3)
-	}
-
-	System.out.println(&quot;End Line&quot;); // (4)
+<pre><code class="language-java">void foo (int x, int y) {
+    system.out("start line"); // 1번
+    if (x > 0 && y < 0) { // 2번
+        system.out("middle line"); // 3번
+    }
+    system.out("last line"); // 4번
 }
 </code></pre>
 <p>내부 조건은 조건식 내부의 각각의 조건이라고 보면 된다.</p>
@@ -61,14 +59,12 @@
 <h3>결정</h3>
 <p>브랜치 커버리지라고도 불린다.</p>
 <p>모든 조건식이 true/false를 가지게 되면 충족된다.</p>
-<pre><code class="language-java">void foo(int x, int y) {
-
-	System.out.println(&quot;Start Line&quot; ); // (1)
-	if( x &gt; 0 &amp;&amp; y &lt; 0 ) { // (2)
-		System.out.println(&quot;Middle Line&quot;); // (3)
-	}
-
-	System.out.println(&quot;End Line&quot;); // (4)
+<pre><code class="language-java">void foo (int x, int y) {
+    system.out("start line"); // 1번
+    if (x > 0 && y < 0) { // 2번
+        system.out("middle line"); // 3번
+    }
+    system.out("last line"); // 4번
 }
 </code></pre>
 <p>위의 테스트 코드에서 if문 조건에 대해 T/F 를 모두 만족할 수 있는 테스트 케이스로는 [ x= 1, y = -1, x = -1, y = 1 ]이 있다.</p>
